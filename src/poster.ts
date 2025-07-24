@@ -1,3 +1,4 @@
+import { cell, makeGrid } from './grid.js'
 import { Rng } from './rng.js'
 import { h, render, type Child } from './svg.js'
 
@@ -11,20 +12,19 @@ export function generate(seed: string): string {
   const rng = new Rng(seed)
   const body: Child[] = []
 
-  for (let i = 0; i < rng.int(3, 8); i++) {
-    body.push(
-      h('rect', {
-        x: rng.float(0, WIDTH * 0.8),
-        y: rng.float(0, HEIGHT * 0.8),
-        width: rng.float(40, 300),
-        height: rng.float(40, 300),
-        fill: rng.pick(COLORS),
-      }),
-    )
+  const grid = makeGrid({ width: WIDTH, height: HEIGHT, cols: 6, rows: 8, margin: 40, gutter: 12 })
+
+  // boxes snapped to the grid now instead of flying around
+  const n = rng.int(3, 7)
+  for (let i = 0; i < n; i++) {
+    const cols = rng.int(1, 4)
+    const rows = rng.int(1, 3)
+    const c = cell(grid, rng.int(0, grid.cols - cols), rng.int(0, grid.rows - rows - 1), cols, rows)
+    body.push(h('rect', { x: c.x, y: c.y, width: c.w, height: c.h, fill: rng.pick(COLORS) }))
   }
 
   const title = `${rng.pick(WORDS)} ${rng.pick(WORDS)}`
-  body.push(h('text', { x: 40, y: HEIGHT - 60, 'font-family': 'Inter, Helvetica, sans-serif', 'font-size': 80, 'font-weight': 700 }, title))
+  body.push(h('text', { x: grid.inner.x, y: grid.inner.y + grid.inner.h, 'font-family': 'Inter, Helvetica, sans-serif', 'font-size': 80, 'font-weight': 700 }, title))
 
   return render(
     h('svg', { xmlns: 'http://www.w3.org/2000/svg', width: WIDTH, height: HEIGHT, viewBox: `0 0 ${WIDTH} ${HEIGHT}` },
