@@ -32,3 +32,11 @@ export function render(node: Child): string {
   const inner = node.children.map(render).join('')
   return inner ? `<${node.tag}${attrs(node.attrs)}>${inner}</${node.tag}>` : `<${node.tag}${attrs(node.attrs)}/>`
 }
+
+export function translate(x: number, y: number): string {
+  return `translate(${num(x)} ${num(y)})`
+}
+
+export function rotate(deg: number, cx = 0, cy = 0): string {
+  return cx || cy ? `rotate(${num(deg)} ${num(cx)} ${num(cy)})` : `rotate(${num(deg)})`
+}
