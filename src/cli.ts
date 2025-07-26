@@ -1,8 +1,58 @@
+#!/usr/bin/env node
+import { randomBytes } from 'node:crypto'
 import { mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { parseArgs } from 'node:util'
 import { generate } from './poster.js'
+import { isStyleName, STYLE_NAMES } from './presets/index.js'
 
-const seed = process.argv[2] ?? 'hello'
-const poster = generate({ seed })
-mkdirSync('out', { recursive: true })
-writeFileSync(`out/${poster.style}-${seed}.svg`, poster.svg)
-console.log(`out/${poster.style}-${seed}.svg`, poster.meta)
+const USAGE = `usage: posters [options]
+
+  -s, --seed <seed>       seed (default: random)
+  -t, --style <name>      ${STYLE_NAMES.join(' | ')} (default: picked by the seed)
+  -n, --count <n>         render n posters: seed, seed-1, seed-2, ...
+      --title <text>      use this headline instead of a generated one
+  -o, --out <dir>         output directory (default: out)
+  -h, --help`
+
+function slug(s: string): string {
+  return s.replace(/[^a-z0-9_-]+/gi, '_').slice(0, 60)
+}
+
+function main(argv: string[]) {
+  const { values } = parseArgs({
+    args: argv,
+    options: {
+      seed: { type: 'string', short: 's' },
+      style: { type: 'string', short: 't' },
+      count: { type: 'string', short: 'n', default: '1' },
+      title: { type: 'string' },
+      out: { type: 'string', short: 'o', default: 'out' },
+      help: { type: 'boolean', short: 'h' },
+    },
+  })
+  if (values.help) {
+    console.log(USAGE)
+    return 0
+  }
+
+  const style = values.style
+  if (style !== undefined && !isStyleName(style)) {
+    console.error(`unknown style "${style}", try one of: ${STYLE_NAMES.join(', ')}`)
+    return 1
+  }
+  const count = Math.max(1, Number.parseInt(values.count, 10) || 1)
+  const seed = values.seed ?? randomBytes(4).toString('hex')
+
+  mkdirSync(values.out, { recursive: true })
+  for (let i = 0; i < count; i++) {
+    const s = i === 0 ? seed : `${seed}-${i}`
+    const poster = generate({ seed: s, style, title: values.title })
+    const file = join(values.out, `${poster.style}-${slug(s)}.svg`)
+    writeFileSync(file, poster.svg)
+    console.log(file)
+  }
+  return 0
+}
+
+process.exitCode = main(process.argv.slice(2))

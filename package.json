@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc"
+    "build": "tsc",
+    "posters": "node dist/cli.js"
   },
   "devDependencies": {
     "@types/node": "^22.16.5",
