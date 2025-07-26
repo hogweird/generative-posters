@@ -2,7 +2,7 @@ import type { Rng } from '../rng.js'
 import type { Child } from '../svg.js'
 import type { Copy } from '../words.js'
 
-export const STYLE_NAMES = ['swiss'] as const
+export const STYLE_NAMES = ['swiss', 'brutalism'] as const
 export type StyleName = (typeof STYLE_NAMES)[number]
 
 export interface StyleContext {
