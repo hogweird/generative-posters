@@ -1,8 +1,8 @@
 import { FONTS } from '../fonts/faces.js'
-import { capHeight, fitSize, measure } from '../measure.js'
+import { capHeight, fitSize, measure, wrap } from '../measure.js'
 import { BRUTAL } from '../palette.js'
 import { h, rotate, translate, type Child } from '../svg.js'
-import { text } from '../text.js'
+import { text, textBlock } from '../text.js'
 import type { Style } from './types.js'
 
 // Brutalism: the grid exists so it can be ignored. Oversized type bleeding off
@@ -70,12 +70,69 @@ export const brutalism: Style = {
       )
     }
 
-    console.log('giant', giant, Math.round(gsize), vertical ? 'vertical' : '')
+    // ---- info box with a hard shadow
+    const iface = FONTS.groteskBold
+    const isize = rng.float(12, 17)
+    const ilines = [...copy.info, `no. ${copy.number}`].map((s) => s.toUpperCase())
+    const pad = isize * 0.8
+    const boxW = Math.max(...ilines.map((l) => measure(l, iface, isize, 0.04))) + pad * 2
+    const boxH = (ilines.length - 1) * isize * 1.25 + capHeight(iface, isize) + pad * 2
+    const bx = rng.float(0.04, 0.96) * (W - boxW)
+    const by = rng.float(0.04, 0.9) * (H - boxH)
+    const d = rng.int(6, 14)
+    const border = rng.int(3, 6)
+    body.push(
+      h('rect', { x: bx + d, y: by + d, width: boxW, height: boxH, fill: ink }),
+      h('rect', { x: bx, y: by, width: boxW, height: boxH, fill: hot, stroke: ink, 'stroke-width': border }),
+      ...textBlock(ilines, { x: bx + pad, y: by + pad + capHeight(iface, isize), size: isize, face: iface, fill: ink, tracking: 0.04, leading: 1.25 }),
+    )
+
+    // ---- a serif that shouldn't be here
+    const serif = rng.chance(0.7)
+    if (serif) {
+      const ssize = rng.float(26, 44)
+      const lines = wrap(copy.subtitle, FONTS.playfairItalic, ssize, W * 0.62)
+      const sx = rng.float(0.02, 0.3) * W
+      const sy = rng.float(0.08, 0.7) * H
+      body.push(
+        h('g', { transform: rotate(rng.float(-7, 7), sx, sy) }, ...textBlock(lines, { x: sx, y: sy, size: ssize, face: FONTS.playfairItalic, fill: ink, leading: 1.05 })),
+      )
+    }
+
+    // ---- barcode
+    if (rng.chance(0.6)) {
+      const bh = rng.float(36, 80)
+      const y0 = rng.chance(0.5) ? H - bh - rng.float(10, 40) : rng.float(10, 40)
+      let x = rng.float(0.05, 0.6) * W
+      const end = Math.min(W - 10, x + rng.float(110, 220))
+      while (x < end) {
+        const sw = 1 + Math.floor(Math.random() * 6)
+        body.push(h('rect', { x, y: y0, width: sw, height: bh, fill: ink }))
+        x += sw + rng.int(1, 5)
+      }
+    }
+
+    // ---- data strip along the top or bottom edge
+    const strip = `${copy.small} -> ${copy.info[2]} -> ${copy.info[0]}`.toUpperCase()
+    const top = rng.chance(0.5)
+    const sy = top ? 18 : H - 10
+    body.push(
+      h('rect', { x: 0, y: top ? 0 : H - 26, width: W, height: 26, fill: ink }),
+      text(strip, { x: 10, y: sy, size: 10, face: FONTS.grotesk, fill: pal.bg, tracking: 0.08 }),
+    )
 
     return {
       background: pal.bg,
       body,
-      meta: { palette: pal.name, giant },
+      meta: {
+        palette: pal.name,
+        giant,
+        vertical: String(vertical),
+        outlined: String(outlined),
+        reps,
+        serif: String(serif),
+        slab: String(slab),
+      },
     }
   },
 }
