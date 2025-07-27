@@ -17,18 +17,26 @@ export function num(n: number): string {
   return String(Math.round(n * 100) / 100)
 }
 
+export function esc(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
 function attrs(a: Attrs): string {
   let out = ''
   for (const [k, v] of Object.entries(a)) {
     if (v === undefined || v === null || v === false) continue
-    out += ` ${k}="${typeof v === 'number' ? num(v) : v}"`
+    out += ` ${k}="${typeof v === 'number' ? num(v) : esc(v)}"`
   }
   return out
 }
 
 export function render(node: Child): string {
   if (!node) return ''
-  if (typeof node === 'string') return node
+  if (typeof node === 'string') return esc(node)
   const inner = node.children.map(render).join('')
   return inner ? `<${node.tag}${attrs(node.attrs)}>${inner}</${node.tag}>` : `<${node.tag}${attrs(node.attrs)}/>`
 }
