@@ -23,3 +23,10 @@ export const BRUTAL: Palette[] = [
   { name: 'magenta', bg: '#f2f2f2', fg: '#000000', accent: '#ff00aa', extra: ['#00ff66'] },
   { name: 'safety', bg: '#ff6a00', fg: '#000000', accent: '#ffffff', extra: ['#2b2b2b'] },
 ]
+
+export const BAUHAUS: Palette[] = [
+  { name: 'primaries', bg: '#efe7d6', fg: '#141414', accent: '#d62828', extra: ['#f2b705', '#1f4e9c'] },
+  { name: 'primaries-dark', bg: '#151515', fg: '#efe7d6', accent: '#d62828', extra: ['#f2b705', '#2c64c5'] },
+  { name: 'muted', bg: '#e9e1cc', fg: '#232323', accent: '#b8432f', extra: ['#d9a73a', '#2f5d7c'] },
+  { name: 'red-blue', bg: '#f3eee3', fg: '#111111', accent: '#c1272d', extra: ['#21409a', '#111111'] },
+]
