@@ -1,0 +1,40 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`bauhaus > output is pinned 1`] = `
+{
+  "1": "142c3e875283ccb0",
+  "2": "644e00f76b25aa9d",
+  "a": "542e1ae87c503e02",
+  "b": "f7134a7e13a6cf1a",
+  "concrete": "403b3602e0f81d11",
+  "grid-7": "8c2fba252efc6041",
+  "poster": "925f7b571091b787",
+  "zzz": "ae08146e569dcbca",
+}
+`;
+
+exports[`brutalism > output is pinned 1`] = `
+{
+  "1": "2f26275a20adf981",
+  "2": "f069f27dea2c4640",
+  "a": "641044788d978418",
+  "b": "0de3cc9d7b2c2c2c",
+  "concrete": "1a9d0d88a3bb1768",
+  "grid-7": "72bcb2ebcdaf07e0",
+  "poster": "90fd8915bb4b3ac5",
+  "zzz": "0ca640a7d967dfe8",
+}
+`;
+
+exports[`swiss > output is pinned 1`] = `
+{
+  "1": "f62acedecfd3e08c",
+  "2": "110c8892b4ada902",
+  "a": "25bd72e71df18f53",
+  "b": "849a7d2d61840a6e",
+  "concrete": "84add05f674a15c5",
+  "grid-7": "d27f629629f84b4e",
+  "poster": "3a72f0343d85df8c",
+  "zzz": "ef431014647faa17",
+}
+`;

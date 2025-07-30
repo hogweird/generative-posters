@@ -42,8 +42,9 @@ export class Rng {
     return min + this.next() * (max - min)
   }
 
+  /** integer in [min, max], both inclusive */
   int(min: number, max: number): number {
-    return min + Math.floor(this.next() * (max - min))
+    return min + Math.floor(this.next() * (max - min + 1))
   }
 
   chance(p: number): boolean {
@@ -51,6 +52,7 @@ export class Rng {
   }
 
   pick<T>(items: readonly T[]): T {
+    if (items.length === 0) throw new Error('pick() from an empty list')
     return items[Math.floor(this.next() * items.length)] as T
   }
 

@@ -14,7 +14,8 @@ export function h(tag: string, attrs: Attrs = {}, ...children: Child[]): SvgNode
 
 /** Round to 2 decimals so output doesn't depend on float noise. */
 export function num(n: number): string {
-  return String(Math.round(n * 100) / 100)
+  const v = Math.round(n * 100) / 100
+  return Object.is(v, -0) ? '0' : String(v)
 }
 
 export function esc(s: string): string {

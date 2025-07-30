@@ -106,7 +106,7 @@ export const brutalism: Style = {
       let x = rng.float(0.05, 0.6) * W
       const end = Math.min(W - 10, x + rng.float(110, 220))
       while (x < end) {
-        const sw = 1 + Math.floor(Math.random() * 6)
+        const sw = rng.int(1, 6)
         body.push(h('rect', { x, y: y0, width: sw, height: bh, fill: ink }))
         x += sw + rng.int(1, 5)
       }
