@@ -14,5 +14,13 @@
     "@types/node": "^22.16.5",
     "typescript": "^5.8.3",
     "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "@fontsource/archivo-black": "^5.2.6",
+    "@fontsource/bebas-neue": "^5.2.6",
+    "@fontsource/inter": "^5.2.6",
+    "@fontsource/playfair-display": "^5.2.6",
+    "@fontsource/space-grotesk": "^5.2.8",
+    "@resvg/resvg-js": "^2.6.2"
   }
 }

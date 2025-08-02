@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
+import { renderPng } from './node/png.js'
 import { generate } from './poster.js'
 import { isStyleName, STYLE_NAMES } from './presets/index.js'
 
@@ -13,6 +14,8 @@ const USAGE = `usage: posters [options]
   -n, --count <n>         render n posters: seed, seed-1, seed-2, ...
       --title <text>      use this headline instead of a generated one
   -o, --out <dir>         output directory (default: out)
+      --png               also write a png
+      --width <px>        png width (default: 2480)
   -h, --help`
 
 function slug(s: string): string {
@@ -28,6 +31,8 @@ function main(argv: string[]) {
       count: { type: 'string', short: 'n', default: '1' },
       title: { type: 'string' },
       out: { type: 'string', short: 'o', default: 'out' },
+      png: { type: 'boolean', default: false },
+      width: { type: 'string', default: '2480' },
       help: { type: 'boolean', short: 'h' },
     },
   })
@@ -48,9 +53,14 @@ function main(argv: string[]) {
   for (let i = 0; i < count; i++) {
     const s = i === 0 ? seed : `${seed}-${i}`
     const poster = generate({ seed: s, style, title: values.title })
-    const file = join(values.out, `${poster.style}-${slug(s)}.svg`)
-    writeFileSync(file, poster.svg)
-    console.log(file)
+    const base = join(values.out, `${poster.style}-${slug(s)}`)
+    writeFileSync(`${base}.svg`, poster.svg)
+    let line = `${base}.svg`
+    if (values.png) {
+      writeFileSync(`${base}.png`, renderPng(poster.svg, { width: Number(values.width) }))
+      line += ' + .png'
+    }
+    console.log(line)
   }
   return 0
 }
