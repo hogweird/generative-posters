@@ -1,8 +1,5 @@
 import { Resvg } from '@resvg/resvg-js'
-import { createRequire } from 'node:module'
-import { allFaces, type Face } from '../fonts/faces.js'
-
-const require = createRequire(import.meta.url)
+import { fontFiles } from './fonts.js'
 
 export interface PngOptions {
   /** output width in px; height follows the poster ratio */
@@ -10,19 +7,16 @@ export interface PngOptions {
   background?: string
 }
 
-function fontPath(f: Face): string {
-  const slug = f.family.toLowerCase().replace(/\s+/g, '-')
-  return require.resolve(`@fontsource/${slug}/files/${slug}-latin-${f.weight}-${f.style}.woff2`)
-}
+let cachedFonts: string[] | undefined
 
 export function renderPng(svg: string, opts: PngOptions = {}): Buffer {
+  cachedFonts ??= fontFiles()
   const resvg = new Resvg(svg, {
     fitTo: opts.width ? { mode: 'width', value: opts.width } : { mode: 'original' },
     background: opts.background,
     font: {
       loadSystemFonts: false,
-      // TODO: text doesn't render at all. files are found (resolve doesn't throw), resvg just ignores them?
-      fontFiles: allFaces().map(fontPath),
+      fontFiles: cachedFonts,
       defaultFontFamily: 'Inter',
     },
     shapeRendering: 2,

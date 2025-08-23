@@ -1,3 +1,6 @@
+// Font faces the styles are allowed to use. Family names must match what the
+// font files report in their name table, otherwise resvg silently falls back.
+
 export interface Face {
   family: string
   weight: number
@@ -24,6 +27,12 @@ export type FontName = keyof typeof FONTS
 export function fontFamily(f: Face): string {
   const generic = f.family.startsWith('Playfair') ? 'serif' : 'sans-serif'
   return `${f.family}, ${generic}`
+}
+
+/** fontsource package + file stem (latin subset) for each face */
+export function fontsourceFile(f: Face): { pkg: string; file: string } {
+  const slug = f.family.toLowerCase().replace(/\s+/g, '-')
+  return { pkg: `@fontsource/${slug}`, file: `${slug}-latin-${f.weight}-${f.style}` }
 }
 
 export function allFaces(): Face[] {
