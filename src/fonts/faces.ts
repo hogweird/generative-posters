@@ -5,14 +5,21 @@ export interface Face {
   family: string
   weight: number
   style: 'normal' | 'italic'
+  /**
+   * Family name inside the font file when it isn't `family`. Static instances
+   * of some fonts register as their own family (Inter 900 = "Inter Black"),
+   * so resvg needs that name; browsers go by the @font-face name instead.
+   */
+  local?: string
 }
 
-const face = (family: string, weight = 400, style: Face['style'] = 'normal'): Face => ({ family, weight, style })
+const face = (family: string, weight = 400, style: Face['style'] = 'normal', local?: string): Face =>
+  local ? { family, weight, style, local } : { family, weight, style }
 
 export const FONTS = {
   inter: face('Inter', 400),
   interBold: face('Inter', 700),
-  interBlack: face('Inter', 900),
+  interBlack: face('Inter', 900, 'normal', 'Inter Black'),
   grotesk: face('Space Grotesk', 400),
   groteskBold: face('Space Grotesk', 700),
   archivo: face('Archivo Black', 400),
@@ -26,7 +33,11 @@ export type FontName = keyof typeof FONTS
 /** value for the svg font-family attribute */
 export function fontFamily(f: Face): string {
   const generic = f.family.startsWith('Playfair') ? 'serif' : 'sans-serif'
-  return `${f.family}, ${generic}`
+  return [f.local, f.family, generic].filter(Boolean).join(', ')
+}
+
+export function faceKey(f: Face): string {
+  return `${f.family}/${f.weight}/${f.style}`
 }
 
 /** fontsource package + file stem (latin subset) for each face */

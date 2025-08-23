@@ -30,9 +30,9 @@ exports[`swiss > output is pinned 1`] = `
 {
   "1": "f62acedecfd3e08c",
   "2": "110c8892b4ada902",
-  "a": "25bd72e71df18f53",
+  "a": "d8a179b85dc53b02",
   "b": "849a7d2d61840a6e",
-  "concrete": "84add05f674a15c5",
+  "concrete": "e882d1dd6727aa17",
   "grid-7": "d27f629629f84b4e",
   "poster": "3a72f0343d85df8c",
   "zzz": "ef431014647faa17",
