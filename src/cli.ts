@@ -15,8 +15,12 @@ const USAGE = `usage: posters [options]
       --title <text>      use this headline instead of a generated one
   -o, --out <dir>         output directory (default: out)
       --png               also write a png
-      --width <px>        png width (default: 2480)
+      --size <a4|a3|a2>   png size at 300 dpi (default: a3)
+      --width <px>        png width in px, overrides --size
   -h, --help`
+
+// A-sizes at 300 dpi, width in px
+const SIZES: Record<string, number> = { a4: 2480, a3: 3508, a2: 4961 }
 
 function slug(s: string): string {
   return s.replace(/[^a-z0-9_-]+/gi, '_').slice(0, 60)
@@ -32,13 +36,20 @@ function main(argv: string[]) {
       title: { type: 'string' },
       out: { type: 'string', short: 'o', default: 'out' },
       png: { type: 'boolean', default: false },
-      width: { type: 'string', default: '2480' },
+      size: { type: 'string', default: 'a3' },
+      width: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
   })
   if (values.help) {
     console.log(USAGE)
     return 0
+  }
+
+  const width = values.width ? Number(values.width) : SIZES[values.size.toLowerCase()]
+  if (!width || !Number.isFinite(width) || width <= 0) {
+    console.error(`bad --size/--width: ${values.width ?? values.size}`)
+    return 1
   }
 
   const style = values.style
@@ -57,8 +68,8 @@ function main(argv: string[]) {
     writeFileSync(`${base}.svg`, poster.svg)
     let line = `${base}.svg`
     if (values.png) {
-      writeFileSync(`${base}.png`, renderPng(poster.svg, { width: Number(values.width) }))
-      line += ' + .png'
+      writeFileSync(`${base}.png`, renderPng(poster.svg, { width }))
+      line += ` + .png (${width}px)`
     }
     console.log(line)
   }
