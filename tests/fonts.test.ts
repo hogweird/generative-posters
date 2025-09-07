@@ -25,5 +25,6 @@ describe('woff -> sfnt', () => {
     const info = readSfnt(loadFace(face))
     expect(info.family).toBe(face.local ?? face.family)
     expect(info.weightClass).toBe(face.weight)
+    expect(info.advance('H'.codePointAt(0)!)).toBeGreaterThan(0)
   })
 })

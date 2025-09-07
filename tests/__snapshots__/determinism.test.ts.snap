@@ -2,39 +2,39 @@
 
 exports[`bauhaus > output is pinned 1`] = `
 {
-  "1": "142c3e875283ccb0",
-  "2": "644e00f76b25aa9d",
-  "a": "542e1ae87c503e02",
-  "b": "f7134a7e13a6cf1a",
-  "concrete": "403b3602e0f81d11",
-  "grid-7": "8c2fba252efc6041",
-  "poster": "925f7b571091b787",
-  "zzz": "ae08146e569dcbca",
+  "1": "4faceac45141c2e2",
+  "2": "a53b67f7c3bb3014",
+  "a": "93255ad9f57ed310",
+  "b": "3e8249bc04be7c3e",
+  "concrete": "0daa81399be7a44b",
+  "grid-7": "273dd7e30af565f1",
+  "poster": "69653daf598211d5",
+  "zzz": "feb55c86b3a8b80f",
 }
 `;
 
 exports[`brutalism > output is pinned 1`] = `
 {
-  "1": "2f26275a20adf981",
-  "2": "f069f27dea2c4640",
-  "a": "641044788d978418",
-  "b": "0de3cc9d7b2c2c2c",
-  "concrete": "1a9d0d88a3bb1768",
-  "grid-7": "72bcb2ebcdaf07e0",
-  "poster": "90fd8915bb4b3ac5",
-  "zzz": "0ca640a7d967dfe8",
+  "1": "11f4e8cf1749a222",
+  "2": "90398cd91f461b52",
+  "a": "365d2d8d9bd07312",
+  "b": "d5430d576b694272",
+  "concrete": "62c407e18a12e393",
+  "grid-7": "183e23c29b71fbe5",
+  "poster": "aef20b48c65a9008",
+  "zzz": "4a0e8bab0378c440",
 }
 `;
 
 exports[`swiss > output is pinned 1`] = `
 {
-  "1": "f62acedecfd3e08c",
-  "2": "110c8892b4ada902",
-  "a": "d8a179b85dc53b02",
-  "b": "849a7d2d61840a6e",
-  "concrete": "e882d1dd6727aa17",
-  "grid-7": "d27f629629f84b4e",
-  "poster": "3a72f0343d85df8c",
-  "zzz": "ef431014647faa17",
+  "1": "0afb490c68f9eea1",
+  "2": "6ae26f5aeca7d142",
+  "a": "259ea36e4d3d0027",
+  "b": "c96d50253f40ea4c",
+  "concrete": "7887da2b547fdf50",
+  "grid-7": "d24a18400600b148",
+  "poster": "e411b1fc2ee80c67",
+  "zzz": "e20f1141f7b7f935",
 }
 `;

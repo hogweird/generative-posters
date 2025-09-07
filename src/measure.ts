@@ -1,13 +1,16 @@
-import type { Face } from './fonts/faces.js'
+import { faceKey, type Face } from './fonts/faces.js'
+import { METRICS, type FaceMetrics } from './fonts/metrics.js'
 
-// Average advance per family in em, eyeballed from a couple of renders.
-// TODO: read real widths from the font files at some point
-const AVG: Record<string, number> = {
-  Inter: 0.56,
-  'Space Grotesk': 0.58,
-  'Archivo Black': 0.72,
-  'Bebas Neue': 0.4,
-  'Playfair Display': 0.5,
+export function metricsFor(face: Face): FaceMetrics {
+  const m = METRICS[faceKey(face)]
+  if (!m) throw new Error(`no metrics for ${faceKey(face)} (run the metrics script?)`)
+  return m
+}
+
+function advance(m: FaceMetrics, ch: string): number {
+  const cp = ch.codePointAt(0)!
+  if (cp >= 32 && cp < 127) return m.ascii[cp - 32]!
+  return m.extra[ch] ?? m.fallback
 }
 
 /**
@@ -15,9 +18,14 @@ const AVG: Record<string, number> = {
  * (so -0.02 = -2%), same as what ends up in the svg.
  */
 export function measure(text: string, face: Face, size: number, tracking = 0): number {
-  const avg = (AVG[face.family] ?? 0.55) * (face.weight >= 700 ? 1.06 : 1)
-  const n = [...text].length
-  return n * avg * size + Math.max(0, n - 1) * tracking * size
+  const m = metricsFor(face)
+  let w = 0
+  let n = 0
+  for (const ch of text) {
+    w += advance(m, ch)
+    n++
+  }
+  return (w / 1000) * size + Math.max(0, n - 1) * tracking * size
 }
 
 /** font size at which `text` is exactly `width` wide */
@@ -49,6 +57,6 @@ export function wrap(text: string, face: Face, size: number, width: number, trac
   return lines
 }
 
-export function capHeight(_face: Face, size: number): number {
-  return size * 0.72
+export function capHeight(face: Face, size: number): number {
+  return (metricsFor(face).capHeight / 1000) * size
 }

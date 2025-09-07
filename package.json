@@ -8,6 +8,7 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
+    "metrics": "node dist/node/build-metrics.js",
     "posters": "node dist/cli.js"
   },
   "devDependencies": {
