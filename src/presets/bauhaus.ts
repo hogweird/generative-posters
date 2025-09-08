@@ -66,12 +66,15 @@ function pickColor(rng: Rng, colors: string[], avoid?: string): string {
 export const bauhaus: Style = {
   name: 'bauhaus',
   compose({ rng, width: W, height: H, copy }) {
+    const P = rng.fork('palette')
+    const L = rng.fork('layout')
+    const T = rng.fork('type')
 
-    const pal = rng.pick(BAUHAUS)
+    const pal = P.pick(BAUHAUS)
     const colors = [pal.accent, ...pal.extra, pal.fg]
-    const margin = W * rng.pick([0.06, 0.08, 0.1])
-    const cols = rng.pick([3, 4, 4, 5])
-    const band = rng.weighted<Band>([
+    const margin = W * L.pick([0.06, 0.08, 0.1])
+    const cols = L.pick([3, 4, 4, 5])
+    const band = L.weighted<Band>([
       ['bottom', 3],
       ['top', 2],
       ['side', 2],
@@ -80,22 +83,22 @@ export const bauhaus: Style = {
 
     // ---- tile area
     const barW = band === 'side' ? (W - margin * 2) / (cols + 1) : 0
-    const barLeft = rng.chance(0.5)
+    const barLeft = L.chance(0.5)
     const areaX = margin + (band === 'side' && barLeft ? barW : 0)
     const areaW = W - margin * 2 - barW
     const m = areaW / cols
-    const bandH = band === 'side' ? H * 0.12 : H * rng.float(0.2, 0.28)
+    const bandH = band === 'side' ? H * 0.12 : H * L.float(0.2, 0.28)
     const rows = Math.max(1, Math.floor((H - margin * 2 - bandH) / m))
     const areaH = rows * m
     const areaY = band === 'top' ? H - margin - areaH : margin
 
     const taken = new Set<string>()
     // one big shape over 2x2 modules sometimes
-    if (cols >= 3 && rows >= 3 && rng.chance(0.45)) {
-      const c = rng.int(0, cols - 2)
-      const r = rng.int(0, rows - 2)
-      const kind = rng.pick<Tile>(['circle', 'quarter', 'half'])
-      body.push(shape(kind, areaX + c * m, areaY + r * m, m * 2, rng.int(0, 3), pickColor(rng, colors)))
+    if (cols >= 3 && rows >= 3 && L.chance(0.45)) {
+      const c = L.int(0, cols - 2)
+      const r = L.int(0, rows - 2)
+      const kind = L.pick<Tile>(['circle', 'quarter', 'half'])
+      body.push(shape(kind, areaX + c * m, areaY + r * m, m * 2, L.int(0, 3), pickColor(L, colors)))
       for (const [dc, dr] of [[0, 0], [1, 0], [0, 1], [1, 1]] as const) taken.add(`${c + dc},${r + dr}`)
     }
 
@@ -103,33 +106,33 @@ export const bauhaus: Style = {
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         if (taken.has(`${c},${r}`)) continue
-        const kind = rng.weighted(TILES)
+        const kind = L.weighted(TILES)
         const x = areaX + c * m
         const y = areaY + r * m
         // tile with its own background now and then
-        if (kind !== 'empty' && rng.chance(0.3)) {
-          const under = pickColor(rng, colors, prev)
+        if (kind !== 'empty' && L.chance(0.3)) {
+          const under = pickColor(L, colors, prev)
           body.push(h('rect', { x, y, width: m, height: m, fill: under }))
-          body.push(shape(kind, x, y, m, rng.int(0, 3), pickColor(rng, [...colors, pal.bg], under)))
+          body.push(shape(kind, x, y, m, L.int(0, 3), pickColor(L, [...colors, pal.bg], under)))
           prev = under
         } else {
-          const color = pickColor(rng, colors, prev)
-          body.push(shape(kind, x, y, m, rng.int(0, 3), color))
+          const color = pickColor(L, colors, prev)
+          body.push(shape(kind, x, y, m, L.int(0, 3), color))
           prev = color
         }
       }
     }
 
     // ---- type
-    const face = rng.pick([FONTS.bebas, FONTS.archivo])
+    const face = T.pick([FONTS.bebas, FONTS.archivo])
     const title = copy.title.join(' ').toUpperCase()
-    const isize = rng.float(10, 12)
+    const isize = T.float(10, 12)
     const iface = FONTS.groteskBold
     const info = copy.info.map((s) => s.toUpperCase())
 
     if (band === 'side') {
       const bx = barLeft ? margin : W - margin - barW
-      const barColor = pickColor(rng, colors.filter((c) => c !== pal.fg))
+      const barColor = pickColor(T, colors.filter((c) => c !== pal.fg))
       body.push(h('rect', { x: bx, y: margin, width: barW * 0.86, height: areaH, fill: barColor }))
       const size = Math.min(fitSize(title, face, areaH * 0.92), barW * 0.7)
       body.push(

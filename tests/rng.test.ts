@@ -46,7 +46,20 @@ describe('rng', () => {
     expect(counts.a / counts.b).toBeLessThan(3.4)
   })
 
+  it('shuffle keeps the items', () => {
+    const items = [1, 2, 3, 4, 5, 6, 7]
+    expect(new Rng('s').shuffle(items).sort()).toEqual(items)
+  })
+
   it('pick() on an empty list throws instead of returning undefined', () => {
     expect(() => new Rng('x').pick([])).toThrow()
+  })
+
+  it('forks are independent of how much the parent was used', () => {
+    const a = new Rng('root')
+    const b = new Rng('root')
+    take(b, 17)
+    expect(take(a.fork('layout'), 5)).toEqual(take(b.fork('layout'), 5))
+    expect(take(a.fork('layout'), 5)).not.toEqual(take(a.fork('palette'), 5))
   })
 })

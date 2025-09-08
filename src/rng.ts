@@ -65,4 +65,21 @@ export class Rng {
     }
     return entries[entries.length - 1]![0]
   }
+
+  shuffle<T>(items: readonly T[]): T[] {
+    const out = items.slice()
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(this.next() * (i + 1))
+      ;[out[i], out[j]] = [out[j]!, out[i]!]
+    }
+    return out
+  }
+
+  /**
+   * Independent stream for one concern (palette, layout, copy...).
+   * Adding a draw in one place then doesn't reshuffle everything downstream.
+   */
+  fork(label: string): Rng {
+    return new Rng(`${this.seed}/${label}`)
+  }
 }

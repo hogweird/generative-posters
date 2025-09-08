@@ -26,9 +26,10 @@ export interface Poster {
 
 export function generate(opts: PosterOptions): Poster {
   const seed = String(opts.seed)
-  const rng = new Rng(seed)
-  const style = opts.style ?? rng.pick(STYLE_NAMES)
-  const copy = makeCopy(rng, { title: opts.title })
+  const root = new Rng(seed)
+  const style = opts.style ?? root.fork('style').pick(STYLE_NAMES)
+  const rng = root.fork(style)
+  const copy = makeCopy(rng.fork('copy'), { title: opts.title })
   const comp = STYLES[style].compose({ rng, width: WIDTH, height: HEIGHT, copy })
 
   const svg = render(

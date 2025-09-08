@@ -46,37 +46,40 @@ function colsFor(g: Grid, width: number): number {
 export const swiss: Style = {
   name: 'swiss',
   compose({ rng, width: W, height: H, copy }) {
+    const P = rng.fork('palette')
+    const L = rng.fork('layout')
+    const T = rng.fork('type')
 
-    const base = rng.pick(SWISS)
-    const inverted = rng.chance(0.2) && base.bg !== '#111111'
+    const base = P.pick(SWISS)
+    const inverted = P.chance(0.2) && base.bg !== '#111111'
     const pal = inverted ? { ...base, bg: base.fg, fg: base.bg } : base
 
     const g = makeGrid({
       width: W,
       height: H,
-      cols: rng.pick([6, 8, 12]),
-      rows: rng.pick([8, 12, 16]),
-      margin: W * rng.pick([1 / 12, 1 / 14, 1 / 16]),
-      gutter: W * rng.pick([0.016, 0.02, 0.025]),
+      cols: L.pick([6, 8, 12]),
+      rows: L.pick([8, 12, 16]),
+      margin: W * L.pick([1 / 12, 1 / 14, 1 / 16]),
+      gutter: W * L.pick([0.016, 0.02, 0.025]),
     })
-    const scale = typeScale(10, rng.pick([RATIOS.majorThird, RATIOS.perfectFourth, RATIOS.perfectFifth]))
-    const layout = rng.weighted<Layout>([
+    const scale = typeScale(10, T.pick([RATIOS.majorThird, RATIOS.perfectFourth, RATIOS.perfectFifth]))
+    const layout = L.weighted<Layout>([
       ['bottom', 4],
       ['top', 3],
       ['vertical', 2],
     ])
-    const accent = rng.weighted<Accent>([
+    const accent = L.weighted<Accent>([
       ['circle', 4],
       ['bars', 2],
       ['block', 2],
       ['rules', 2],
     ])
-    const caseMode = rng.weighted<'lower' | 'upper' | 'asis'>([
+    const caseMode = T.weighted<'lower' | 'upper' | 'asis'>([
       ['lower', 5],
       ['upper', 2],
       ['asis', 2],
     ])
-    const face = rng.chance(0.6) ? FONTS.interBold : FONTS.interBlack
+    const face = T.chance(0.6) ? FONTS.interBold : FONTS.interBlack
     const tracking = caseMode === 'upper' ? -0.02 : -0.045
     const leading = caseMode === 'upper' ? 0.9 : 0.96
     const lines = headlineLines(copy.title).map((l) => applyCase(l, caseMode))
@@ -98,7 +101,7 @@ export const swiss: Style = {
       const col = Math.min(g.cols - 2, colsFor(g, used))
       free = { col, cols: g.cols - col, y0: inner.y, y1: inner.y + inner.h }
     } else {
-      const headCols = rng.chance(0.3) ? g.cols - Math.max(1, Math.round(g.cols / 6)) : g.cols
+      const headCols = L.chance(0.3) ? g.cols - Math.max(1, Math.round(g.cols / 6)) : g.cols
       size = Math.min(
         fitLines(lines, face, spanW(g, headCols), tracking),
         (inner.h * 0.55) / (lines.length * leading),
@@ -115,14 +118,14 @@ export const swiss: Style = {
     }
 
     // ---- split what's left between the info column and the accent
-    const infoCols = Math.max(colsFor(g, 150), Math.round(free.cols * rng.pick([1 / 3, 1 / 2])))
+    const infoCols = Math.max(colsFor(g, 150), Math.round(free.cols * L.pick([1 / 3, 1 / 2])))
     let info: Region
     let acc: Region
     if (layout === 'vertical' || free.cols - infoCols < 2) {
       const infoH = (free.y1 - free.y0) * 0.38
       info = { ...free, y1: free.y0 + infoH }
       acc = { ...free, y0: free.y0 + infoH + g.gutter }
-    } else if (rng.chance(0.5)) {
+    } else if (L.chance(0.5)) {
       info = { ...free, cols: infoCols }
       acc = { ...free, col: free.col + infoCols, cols: free.cols - infoCols }
     } else {
@@ -130,7 +133,7 @@ export const swiss: Style = {
       info = { ...free, col: free.col + free.cols - infoCols, cols: infoCols }
     }
 
-    body.push(...drawAccent(accent, acc, g, pal.accent, pal.fg, rng))
+    body.push(...drawAccent(accent, acc, g, pal.accent, pal.fg, L))
     body.push(...drawInfo(info, g, copy, scale.step(1), scale.step(0), pal.fg))
 
     return {
@@ -152,30 +155,30 @@ function regionRect(r: Region, g: Grid) {
   return { x: colX(g, r.col), y: r.y0, w: spanW(g, r.cols), h: r.y1 - r.y0 }
 }
 
-function drawAccent(kind: Accent, r: Region, g: Grid, color: string, fg: string, rng: Rng): Child[] {
+function drawAccent(kind: Accent, r: Region, g: Grid, color: string, fg: string, L: Rng): Child[] {
   const box = regionRect(r, g)
   if (box.w <= 0 || box.h <= g.gutter * 2) return []
   switch (kind) {
     case 'circle': {
       const d = Math.min(box.w, box.h)
-      const cx = rng.chance(0.5) ? box.x + d / 2 : box.x + box.w - d / 2
-      const cy = rng.chance(0.6) ? box.y + d / 2 : box.y + box.h - d / 2
+      const cx = L.chance(0.5) ? box.x + d / 2 : box.x + box.w - d / 2
+      const cy = L.chance(0.6) ? box.y + d / 2 : box.y + box.h - d / 2
       return [h('circle', { cx, cy, r: d / 2, fill: color })]
     }
     case 'bars': {
-      const n = rng.int(3, 6)
+      const n = L.int(3, 6)
       const out: Child[] = []
       let y = box.y
       for (let i = 0; i < n && y < box.y + box.h; i++) {
         const bh = Math.min(box.h / (n * 1.4) * (1 - i * 0.15), box.y + box.h - y)
-        const cols = Math.max(1, r.cols - rng.int(0, Math.floor(r.cols / 2)))
+        const cols = Math.max(1, r.cols - L.int(0, Math.floor(r.cols / 2)))
         out.push(h('rect', { x: box.x, y, width: spanW(g, cols), height: bh, fill: color }))
         y += bh + g.gutter
       }
       return out
     }
     case 'block': {
-      const hh = box.h * rng.float(0.5, 1)
+      const hh = box.h * L.float(0.5, 1)
       return [h('rect', { x: box.x, y: box.y, width: box.w, height: hh, fill: color })]
     }
     case 'rules': {
