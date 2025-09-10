@@ -82,6 +82,12 @@ dd {
   margin: 0;
 }
 
+.hint {
+  font-size: 11px;
+  opacity: 0.6;
+  margin-top: auto;
+}
+
 main {
   padding: 24px;
   display: flex;
@@ -95,4 +101,25 @@ main {
   height: calc(100vh - 220px);
   width: auto;
   box-shadow: 0 8px 30px rgb(0 0 0 / 0.18);
+}
+
+.strip {
+  display: flex;
+  gap: 10px;
+}
+
+.strip button {
+  padding: 0;
+  border: 2px solid transparent;
+  background: none;
+}
+
+.strip button.current {
+  border-color: var(--ink);
+}
+
+.strip svg {
+  display: block;
+  height: 120px;
+  width: auto;
 }

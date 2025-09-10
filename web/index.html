@@ -22,19 +22,22 @@
       <label>title <input id="title" placeholder="generated" autocomplete="off" /></label>
 
       <div class="row">
-        <button id="prev" title="previous seed">←</button>
-        <button id="random" title="random seed">random</button>
-        <button id="next" title="next seed">→</button>
+        <button id="prev" title="previous seed (←)">←</button>
+        <button id="random" title="random seed (r)">random</button>
+        <button id="next" title="next seed (→)">→</button>
       </div>
       <div class="row">
         <button id="download">download svg</button>
       </div>
 
       <dl id="meta"></dl>
+
+      <p class="hint">← → step through seeds · r random</p>
     </aside>
 
     <main>
       <div id="poster" class="poster"></div>
+      <div id="strip" class="strip"></div>
     </main>
 
     <script type="module" src="./main.ts"></script>

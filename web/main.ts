@@ -23,6 +23,7 @@ const seedInput = el<HTMLInputElement>('seed')
 const styleSelect = el<HTMLSelectElement>('style')
 const titleInput = el<HTMLInputElement>('title')
 const posterEl = el<HTMLDivElement>('poster')
+const stripEl = el<HTMLDivElement>('strip')
 const metaEl = el<HTMLDListElement>('meta')
 
 function randomSeed(): string {
@@ -30,10 +31,20 @@ function randomSeed(): string {
   return Math.random().toString(36).slice(2, 8)
 }
 
-let state: State = { seed: randomSeed(), style: '', title: '' }
+function fromHash(): State {
+  const [style = '', seed = ''] = location.hash.slice(1).split('/')
+  return {
+    seed: decodeURIComponent(seed) || randomSeed(),
+    style: isStyleName(style) ? style : '',
+    title: '',
+  }
+}
+
+let state = fromHash()
 
 function set(next: Partial<State>) {
   state = { ...state, ...next }
+  history.replaceState(null, '', `#${state.style || 'auto'}/${encodeURIComponent(state.seed)}`)
   draw()
 }
 
@@ -51,6 +62,18 @@ function draw() {
       dt.textContent = k
       dd.textContent = String(v)
       return [dt, dd]
+    }),
+  )
+
+  stripEl.replaceChildren(
+    ...[-2, -1, 0, 1, 2, 3, 4].map((d) => {
+      const seed = stepSeed(state.seed, d)
+      const b = document.createElement('button')
+      b.title = seed
+      b.innerHTML = generate({ seed, style: state.style || undefined }).svg
+      b.classList.toggle('current', seed === state.seed)
+      b.onclick = () => set({ seed })
+      return b
     }),
   )
 }
@@ -72,5 +95,19 @@ el('prev').onclick = () => set({ seed: stepSeed(state.seed, -1) })
 el('next').onclick = () => set({ seed: stepSeed(state.seed, 1) })
 el('random').onclick = () => set({ seed: randomSeed() })
 el('download').onclick = download
+window.addEventListener('keydown', (e) => {
+  if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return
+  if (e.metaKey || e.ctrlKey || e.altKey) return
+  if (e.key === 'ArrowLeft') set({ seed: stepSeed(state.seed, -1) })
+  else if (e.key === 'ArrowRight') set({ seed: stepSeed(state.seed, 1) })
+  else if (e.key === 'r') set({ seed: randomSeed() })
+})
+window.addEventListener('hashchange', () => {
+  const next = fromHash()
+  if (next.seed !== state.seed || next.style !== state.style) set({ seed: next.seed, style: next.style })
+})
 
-draw()
+set({})
+// fonts arrive after the first paint; redraw isn't needed for svg but the
+// strip thumbnails look wrong in some browsers until they're in
+document.fonts?.ready.then(draw)
