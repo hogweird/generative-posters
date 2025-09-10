@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { renderPng } from './node/png.js'
 import { generate } from './poster.js'
+import { stepSeed } from './seeds.js'
 import { isStyleName, STYLE_NAMES } from './presets/index.js'
 
 const USAGE = `usage: posters [options]
@@ -62,7 +63,7 @@ function main(argv: string[]) {
 
   mkdirSync(values.out, { recursive: true })
   for (let i = 0; i < count; i++) {
-    const s = i === 0 ? seed : `${seed}-${i}`
+    const s = stepSeed(seed, i)
     const poster = generate({ seed: s, style, title: values.title })
     const base = join(values.out, `${poster.style}-${slug(s)}`)
     writeFileSync(`${base}.svg`, poster.svg)

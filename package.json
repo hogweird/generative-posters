@@ -9,11 +9,15 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "metrics": "node dist/node/build-metrics.js",
-    "posters": "node dist/cli.js"
+    "posters": "node dist/cli.js",
+    "dev": "vite",
+    "build:web": "vite build",
+    "preview": "vite preview"
   },
   "devDependencies": {
     "@types/node": "^22.16.5",
     "typescript": "^5.8.3",
+    "vite": "^7.1.5",
     "vitest": "^3.2.4"
   },
   "dependencies": {
