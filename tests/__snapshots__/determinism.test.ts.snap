@@ -15,14 +15,14 @@ exports[`bauhaus > output is pinned 1`] = `
 
 exports[`brutalism > output is pinned 1`] = `
 {
-  "1": "45eecc441c0091cc",
-  "2": "6308d7425fc85078",
-  "a": "7bffd6df02b24359",
-  "b": "7658d4b0f0640ec1",
-  "concrete": "079877d2340b2ef5",
-  "grid-7": "0f2d57a19252d312",
-  "poster": "f50348cc72f0c856",
-  "zzz": "8fba52880f61e4e2",
+  "1": "9dd4fe176b2376cd",
+  "2": "e8e4171b7a867b0c",
+  "a": "da74005232a15837",
+  "b": "a5c50f361610cce1",
+  "concrete": "3f3fd0bc6d2ee132",
+  "grid-7": "9177cba338200b0a",
+  "poster": "acb5523bbd4e1e51",
+  "zzz": "612e8e20551e7e14",
 }
 `;
 

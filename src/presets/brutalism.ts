@@ -124,17 +124,6 @@ export const brutalism: Style = {
       text(strip, { x: 10, y: sy, size: 10, face: FONTS.grotesk, fill: pal.bg, tracking: 0.08 }),
     )
 
-    // ---- grain over everything, photocopy look
-    body.push(
-      h(
-        'filter',
-        { id: 'grain', x: 0, y: 0, width: '100%', height: '100%' },
-        h('feTurbulence', { type: 'fractalNoise', baseFrequency: 0.9, numOctaves: 3, stitchTiles: 'stitch' }),
-        h('feColorMatrix', { values: '0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0' }),
-      ),
-      h('rect', { width: W, height: H, filter: 'url(#grain)' }),
-    )
-
     return {
       background: pal.bg,
       body,
