@@ -79,6 +79,9 @@ export const bauhaus: Style = {
       ['top', 2],
       ['side', 2],
     ])
+    // own stream so turning this on didn't reshuffle every existing seed
+    const D = rng.fork('diagonal')
+    const diagonal = band !== 'side' && D.chance(0.35)
     const body: Child[] = []
 
     // ---- tile area
@@ -149,6 +152,30 @@ export const bauhaus: Style = {
       info.forEach((l, i) => {
         body.push(text(l, { x: margin + (i * (W - margin * 2)) / info.length, y, size: isize, face: iface, fill: pal.fg, tracking: 0.12 }))
       })
+    } else if (diagonal) {
+      // title on a sash running along the diagonal of the tile area
+      const cx = areaX + areaW / 2
+      const cy = areaY + areaH / 2
+      const angle = (-Math.atan2(areaH, areaW) * 180) / Math.PI
+      const len = Math.hypot(areaW, areaH)
+      const size = Math.min(fitSize(title, face, len * 0.78), m * 0.85)
+      const sashH = capHeight(face, size) + size * 0.55
+      const sash = D.pick(colors)
+      body.push(
+        h(
+          'g',
+          { transform: rotate(angle, cx, cy) },
+          h('rect', { x: cx - len / 2 - W, y: cy - sashH / 2, width: len + W * 2, height: sashH, fill: sash }),
+          text(title, { x: cx, y: cy + capHeight(face, size) / 2, size, face, fill: sash === pal.fg ? pal.bg : pal.fg, anchor: 'middle' }),
+        ),
+      )
+      const bandTop = band === 'bottom' ? areaY + areaH + m * 0.25 : margin
+      const sub = copy.subtitle.toUpperCase()
+      const ssize = Math.min(fitSize(sub, iface, W - margin * 2, 0.06), isize * 2)
+      body.push(text(sub, { x: margin, y: bandTop + capHeight(iface, ssize) + isize, size: ssize, face: iface, fill: pal.fg, tracking: 0.06 }))
+      const iy = bandTop + ssize + isize * 3
+      body.push(text(info.join('   /   '), { x: margin, y: iy, size: isize, face: iface, fill: pal.fg, tracking: 0.12 }))
+      body.push(text(copy.number, { x: W - margin, y: iy, size: isize * 2.6, face: FONTS.archivo, fill: pal.accent, anchor: 'end' }))
     } else {
       const innerW = W - margin * 2
       const words = title.split(' ')
@@ -175,7 +202,7 @@ export const bauhaus: Style = {
     return {
       background: pal.bg,
       body,
-      meta: { palette: pal.name, modules: `${cols}x${rows}`, band },
+      meta: { palette: pal.name, modules: `${cols}x${rows}`, band, diagonal: String(diagonal) },
     }
   },
 }

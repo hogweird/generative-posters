@@ -4,11 +4,11 @@ exports[`bauhaus > output is pinned 1`] = `
 {
   "1": "2ee7ccf8407a283b",
   "2": "d6271ba1325e6e7c",
-  "a": "f029b5984e866a7d",
-  "b": "9093a0b09ff5d540",
-  "concrete": "66b22c495a0a1433",
+  "a": "9ae10f2431819dcf",
+  "b": "e45ff108d7d41191",
+  "concrete": "0fee5fd9a5516fd5",
   "grid-7": "8330abe3283eb216",
-  "poster": "259aa58d7875c504",
+  "poster": "f8d4738829f09758",
   "zzz": "df24de00f057f9c0",
 }
 `;
