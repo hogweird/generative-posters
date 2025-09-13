@@ -3,13 +3,17 @@ import { randomBytes } from 'node:crypto'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
+import { renderGallery } from './node/gallery.js'
 import { renderPng } from './node/png.js'
 import { generate } from './poster.js'
 import { stepSeed } from './seeds.js'
 import { isStyleName, STYLE_NAMES } from './presets/index.js'
 
-const USAGE = `usage: posters [options]
+const USAGE = `usage:
+  posters [render] [options]     render posters
+  posters gallery [--width px]   re-render gallery/*.png from gallery/favourites.json
 
+options:
   -s, --seed <seed>       seed (default: random)
   -t, --style <name>      ${STYLE_NAMES.join(' | ')} (default: picked by the seed)
   -n, --count <n>         render n posters: seed, seed-1, seed-2, ...
@@ -28,8 +32,9 @@ function slug(s: string): string {
 }
 
 function main(argv: string[]) {
-  const { values } = parseArgs({
+  const { values, positionals } = parseArgs({
     args: argv,
+    allowPositionals: true,
     options: {
       seed: { type: 'string', short: 's' },
       style: { type: 'string', short: 't' },
@@ -42,15 +47,21 @@ function main(argv: string[]) {
       help: { type: 'boolean', short: 'h' },
     },
   })
-  if (values.help) {
+  const cmd = positionals[0] ?? 'render'
+  if (values.help || !['render', 'gallery'].includes(cmd)) {
     console.log(USAGE)
-    return 0
+    return values.help ? 0 : 1
   }
 
   const width = values.width ? Number(values.width) : SIZES[values.size.toLowerCase()]
   if (!width || !Number.isFinite(width) || width <= 0) {
     console.error(`bad --size/--width: ${values.width ?? values.size}`)
     return 1
+  }
+
+  if (cmd === 'gallery') {
+    renderGallery({ width: values.width ? width : undefined })
+    return 0
   }
 
   const style = values.style

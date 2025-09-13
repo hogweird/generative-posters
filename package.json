@@ -9,6 +9,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "metrics": "node dist/node/build-metrics.js",
+    "gallery": "node dist/cli.js gallery",
     "posters": "node dist/cli.js",
     "dev": "vite",
     "build:web": "vite build",
