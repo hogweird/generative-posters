@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { generate } from '../poster.js'
-import { isStyleName, type StyleName } from '../presets/index.js'
+import { isStyleName, type StyleName } from '../styles/index.js'
 import { renderPng } from './png.js'
 
 export interface Favourite {

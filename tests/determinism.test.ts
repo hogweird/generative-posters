@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { generate } from '../src/poster.js'
-import { STYLE_NAMES } from '../src/presets/index.js'
+import { STYLE_NAMES } from '../src/styles/index.js'
 
 const SEEDS = ['a', 'b', 'poster', '1', '2', 'grid-7', 'concrete', 'zzz']
 const sha = (s: string) => createHash('sha256').update(s).digest('hex').slice(0, 16)
@@ -27,6 +27,7 @@ describe.each(STYLE_NAMES)('%s', (style) => {
   })
 
   // if this fails on purpose (composition rules changed), update with `npx vitest -u`
+  // and re-render the gallery: old seeds won't look the same anymore
   it('output is pinned', () => {
     expect(Object.fromEntries(SEEDS.map((seed) => [seed, sha(generate({ seed, style }).svg)]))).toMatchSnapshot()
   })

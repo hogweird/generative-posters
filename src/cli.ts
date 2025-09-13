@@ -7,7 +7,7 @@ import { renderGallery } from './node/gallery.js'
 import { renderPng } from './node/png.js'
 import { generate } from './poster.js'
 import { stepSeed } from './seeds.js'
-import { isStyleName, STYLE_NAMES } from './presets/index.js'
+import { isStyleName, STYLE_NAMES } from './styles/index.js'
 
 const USAGE = `usage:
   posters [render] [options]     render posters

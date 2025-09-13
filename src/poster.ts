@@ -1,5 +1,5 @@
-import { STYLE_NAMES, STYLES, type StyleName } from './presets/index.js'
 import { Rng } from './rng.js'
+import { STYLE_NAMES, STYLES, type StyleName } from './styles/index.js'
 import { h, num, render } from './svg.js'
 import { makeCopy } from './words.js'
 
