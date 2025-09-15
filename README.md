@@ -102,13 +102,15 @@ After changing faces, regenerate the metrics: `npm run build && npm run metrics`
 
 ```js
 import { generate } from './dist/index.js'
-import { renderPng } from './dist/node/png.js'
+import { renderPng } from './dist/node/index.js'
 
 const poster = generate({ seed: 'hello', style: 'bauhaus' })
 poster.svg // string
 poster.meta // what the style decided: palette, grid, layout...
 const png = renderPng(poster.svg, { width: 2480 })
 ```
+
+More in [examples/](examples/).
 
 ## Tests
 
@@ -129,6 +131,7 @@ src/
   cli.ts
 web/                                           the vite page
 gallery/                                       favourite seeds + pngs
+examples/
 ```
 
 ## License
