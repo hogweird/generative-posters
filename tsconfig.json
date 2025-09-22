@@ -7,10 +7,11 @@
     "types": ["node"],
     "strict": true,
     "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
     "skipLibCheck": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "noEmit": true
   },
-  "include": ["src", "tests", "web", "vite.config.ts", "vitest.config.ts"]
+  "include": ["src", "tests", "web", "e2e", "vite.config.ts", "vitest.config.ts", "playwright.config.ts"]
 }

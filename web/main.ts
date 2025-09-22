@@ -91,9 +91,10 @@ function draw() {
   favBtn.textContent = kept ? 'kept' : 'keep'
   favBtn.classList.toggle('on', kept)
 
+  // stepSeed clamps at the start of a sequence, so drop the repeats
+  const around = [...new Set([-2, -1, 0, 1, 2, 3, 4].map((d) => stepSeed(state.seed, d)))]
   stripEl.replaceChildren(
-    ...[-2, -1, 0, 1, 2, 3, 4].map((d) => {
-      const seed = stepSeed(state.seed, d)
+    ...around.map((seed) => {
       const b = document.createElement('button')
       b.title = seed
       b.innerHTML = generate({ seed, style: state.style || undefined }).svg

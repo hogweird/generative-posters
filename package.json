@@ -13,9 +13,11 @@
     "posters": "node dist/cli.js",
     "dev": "vite",
     "build:web": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "1.54.1",
     "@types/node": "^22.18.6",
     "typescript": "^5.9.2",
     "vite": "^7.1.6",

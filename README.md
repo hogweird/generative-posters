@@ -119,6 +119,13 @@ npm test            # vitest: rng, grid, metrics, woff decoding, determinism, pn
 npm run typecheck
 ```
 
+The page has a few Playwright smoke tests. They run in the official Playwright image so the browser matches the pinned
+version:
+
+```sh
+docker run --rm -v "$PWD":/work -w /work mcr.microsoft.com/playwright:v1.54.1-noble npx playwright test
+```
+
 ## Layout
 
 ```
