@@ -8,7 +8,7 @@ Same seed, same poster, every time. That's the whole point.
 <p>
   <img src="gallery/swiss-gxd6nc.png" width="240" alt="swiss poster, seed gxd6nc">
   <img src="gallery/brutalism-2z9ri1.png" width="240" alt="brutalism poster, seed 2z9ri1">
-  <img src="gallery/bauhaus-kkibj3.png" width="240" alt="bauhaus poster, seed kkibj3">
+  <img src="gallery/bauhaus-ois15u.png" width="240" alt="bauhaus poster, seed ois15u">
 </p>
 <p>
   <img src="gallery/swiss-plpft7.png" width="240" alt="swiss poster, seed plpft7">

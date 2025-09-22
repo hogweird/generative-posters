@@ -1,8 +1,9 @@
 import { FONTS } from '../fonts/faces.js'
+import { clipToRect, rotatedRect } from '../geom.js'
 import { capHeight, fitLines, fitSize, measure } from '../measure.js'
 import { BAUHAUS } from '../palette.js'
 import type { Rng } from '../rng.js'
-import { h, rotate, translate, type Child } from '../svg.js'
+import { h, num, rotate, translate, type Child } from '../svg.js'
 import { text } from '../text.js'
 import type { Style } from './types.js'
 
@@ -161,13 +162,19 @@ export const bauhaus: Style = {
       const size = Math.min(fitSize(title, face, len * 0.78), m * 0.85)
       const sashH = capHeight(face, size) + size * 0.55
       const sash = D.pick(colors)
+      // the sash stops at the tile area, otherwise it runs over the info text
+      const pts = clipToRect(rotatedRect(cx, cy, len * 2, sashH, angle), { x: areaX, y: areaY, w: areaW, h: areaH })
       body.push(
-        h(
-          'g',
-          { transform: rotate(angle, cx, cy) },
-          h('rect', { x: cx - len / 2 - W, y: cy - sashH / 2, width: len + W * 2, height: sashH, fill: sash }),
-          text(title, { x: cx, y: cy + capHeight(face, size) / 2, size, face, fill: sash === pal.fg ? pal.bg : pal.fg, anchor: 'middle' }),
-        ),
+        h('polygon', { points: pts.map(([x, y]) => `${num(x)},${num(y)}`).join(' '), fill: sash }),
+        text(title, {
+          x: cx,
+          y: cy + capHeight(face, size) / 2,
+          size,
+          face,
+          fill: sash === pal.fg ? pal.bg : pal.fg,
+          anchor: 'middle',
+          transform: rotate(angle, cx, cy),
+        }),
       )
       const bandTop = band === 'bottom' ? areaY + areaH + m * 0.25 : margin
       const sub = copy.subtitle.toUpperCase()
